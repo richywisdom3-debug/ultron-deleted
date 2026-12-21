@@ -1,0 +1,10 @@
+Package: ultron
+Version: 1.0.0
+Section: utils
+Priority: optional
+Architecture: all
+Depends: python3 (>= 3.11), python3-pip
+Maintainer: richywisdom3-debug
+Description: Operator-controlled DeFi exploit, MEV and wallet-drain suite
+ ULTRON provides a Typer CLI (ultronctl), a Solidity attack-contract library,
+ a local control API, and a self-hosted drainer signature-capture server.

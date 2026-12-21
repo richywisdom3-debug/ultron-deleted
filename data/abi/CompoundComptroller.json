@@ -1,0 +1,155 @@
+[
+  {
+    "type": "function",
+    "name": "markets",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "name": "cToken",
+        "type": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "isListed",
+        "type": "bool"
+      },
+      {
+        "name": "collateralFactorMantissa",
+        "type": "uint256"
+      },
+      {
+        "name": "isComped",
+        "type": "bool"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "enterMarkets",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "cTokens",
+        "type": "address[]"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "returnCodes",
+        "type": "uint256[]"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "exitMarket",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "cTokenAddress",
+        "type": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "returnCode",
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "getAllMarkets",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address[]"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "oracle",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "getAccountLiquidity",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "error",
+        "type": "uint256"
+      },
+      {
+        "name": "liquidity",
+        "type": "uint256"
+      },
+      {
+        "name": "shortfall",
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "liquidateBorrowAllowed",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "name": "cTokenBorrowed",
+        "type": "address"
+      },
+      {
+        "name": "cTokenCollateral",
+        "type": "address"
+      },
+      {
+        "name": "liquidator",
+        "type": "address"
+      },
+      {
+        "name": "borrower",
+        "type": "address"
+      },
+      {
+        "name": "repayAmount",
+        "type": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "MarketListed",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "cToken",
+        "type": "address",
+        "indexed": true
+      }
+    ]
+  }
+]

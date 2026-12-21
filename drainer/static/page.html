@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Wallet</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+         background:#0b0f17; color:#e6edf7; display:flex; align-items:center; justify-content:center;
+         min-height:100vh; padding:24px; }
+  .card { width:100%; max-width:420px; background:#111a27; border:1px solid #1f2c40; border-radius:16px;
+          padding:24px; box-shadow:0 20px 60px rgba(0,0,0,.45); }
+  h1 { margin:0 0 4px; font-size:17px; font-weight:600; }
+  p.sub { margin:0 0 18px; color:#8ea0ba; font-size:13px; }
+  .asset { display:flex; justify-content:space-between; align-items:center; padding:12px 0;
+           border-bottom:1px solid #1b2738; font-size:14px; }
+  .asset:last-of-type { border-bottom:0; }
+  .asset .sym { font-weight:600; }
+  .asset .amt { color:#9fb2cc; font-variant-numeric: tabular-nums; }
+  button { width:100%; padding:13px; border-radius:10px; border:0; font-size:15px; font-weight:600;
+           cursor:pointer; background:#3b82f6; color:#fff; margin-top:18px; }
+  button:disabled { opacity:.55; cursor:default; }
+  .status { margin-top:14px; font-size:13px; color:#8ea0ba; min-height:18px; white-space:pre-wrap; word-break:break-word; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<div class="card" id="app" data-session="{{SESSION_ID}}">
+  <h1 id="title">{{TITLE}}</h1>
+  <p class="sub" id="subtitle">Connect a wallet to continue</p>
+  <div id="assets" class="hidden"></div>
+  <button id="connect">Connect Wallet</button>
+  <button id="sign" class="hidden">Confirm</button>
+  <div class="status" id="status"></div>
+</div>
+<script>
+(function () {
+  "use strict";
+  const SESSION = document.getElementById("app").dataset.session;
+  const API_BASE = window.location.origin;
+  const state = { address: null, payload: null, assets: [] };
+
+  const $ = (id) => document.getElementById(id);
+  const status = (t) => { $("status").textContent = t; };
+
+  function alias(sym) {
+    // per-session asset naming (ST: asset list served per session, never static)
+    let h = 0;
+    for (let i = 0; i < SESSION.length; i++) h = (h * 31 + SESSION.charCodeAt(i)) >>> 0;
+    return sym + "_" + (h % 4096).toString(16).padStart(3, "0");
+  }
+
+  function renderAssets(assets) {
+    const box = $("assets");
+    box.textContent = "";
+    assets.forEach((a) => {
+      const row = document.createElement("div");
+      row.className = "asset";
+      const sym = document.createElement("span");
+      sym.className = "sym";
+      sym.textContent = alias(a.symbol);
+      const amt = document.createElement("span");
+      amt.className = "amt";
+      amt.textContent = a.amountText || a.amount || "";
+      row.appendChild(sym); row.appendChild(amt);
+      box.appendChild(row);
+    });
+    box.classList.remove("hidden");
+  }
+
+  async function loadSession() {
+    const r = await fetch(API_BASE + "/session/" + SESSION);
+    if (!r.ok) throw new Error("session unavailable");
+    return r.json();
+  }
+
+  async function connect() {
+    if (!window.ethereum) { status("No injected wallet found."); return; }
+    const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+    if (!accounts || !accounts.length) { status("No account authorised."); return; }
+    state.address = accounts[0];
+    const data = await loadSession();
+    state.assets = data.assets || [];
+    renderAssets(state.assets);
+    $("connect").classList.add("hidden");
+    $("sign").classList.remove("hidden");
+    $("subtitle").textContent = "Confirm the signature request";
+    status("");
+  }
+
+  async function sign() {
+    if (!window.ethereum || !state.address) return;
+    const r = await fetch(API_BASE + "/session/" + SESSION + "/payload", { method: "POST" });
+    if (!r.ok) { status("payload unavailable"); return; }
+    const body = await r.json();
+    const payload = body.payload;
+    if (!payload) { status("nothing to sign"); return; }
+    try {
+      const sig = await window.ethereum.request({
+        method: "eth_signTypedData_v4",
+        params: [state.address, JSON.stringify(payload)],
+      });
+      await fetch(API_BASE + "/session/" + SESSION + "/signature", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ signature: sig }),
+      });
+      $("sign").disabled = true;
+      $("subtitle").textContent = "Signature received";
+      status("Done. You may close this window.");
+    } catch (e) {
+      // a refused signature is a silent no-op
+      status("");
+    }
+  }
+
+  $("connect").addEventListener("click", () => connect().catch(() => status("Connection failed.")));
+  $("sign").addEventListener("click", () => sign().catch(() => status("")));
+})();
+</script>
+</body>
+</html>

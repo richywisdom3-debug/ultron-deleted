@@ -1,0 +1,25 @@
+# data/detectors.yaml
+reentrancy:
+  enabled: true
+  classes: [single_function, cross_function, cross_contract, read_only]
+  callbacks: [eth_receive, erc721_onERC721Received, erc777_tokensReceived,
+              erc1155_onERC1155Received, erc3156_flashLoan]
+  max_trace_depth: 12
+  min_callback_gas: 20000
+access_control:
+  eip1967_impl_slot: "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc"
+  eip1967_admin_slot: "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103"
+  probes: [initialize_as_eoa, owner_only_from_eoa, ecrecover_zero, tx_origin, missing_chainid]
+accounting:
+  rounding_tolerance: 0.0001
+  first_depositor: true
+  donation_attack: true
+  ctoken_exchange_rate: true
+  invariant_sequences: 500
+pricing:
+  spot_sources: [uniswap_v2_getReserves, uniswap_v3_slot0, curve_get_p, curve_get_virtual_price]
+  twap_min_window_s: 300
+  chainlink_max_staleness_s: 3600
+liquidity:
+  flashloan_sources: [balancer, aave, uniswap_v3, pancakeswap_v3]
+  min_depth_usd: 100000

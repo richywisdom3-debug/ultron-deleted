@@ -1,0 +1,99 @@
+[
+  {
+    "type": "function",
+    "name": "executeOperation",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "assets",
+        "type": "address[]"
+      },
+      {
+        "name": "amounts",
+        "type": "uint256[]"
+      },
+      {
+        "name": "interestRateModes",
+        "type": "uint256[]"
+      },
+      {
+        "name": "initiator",
+        "type": "address"
+      },
+      {
+        "name": "params",
+        "type": "bytes"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "flashLoanSimple",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "receiverAddress",
+        "type": "address"
+      },
+      {
+        "name": "asset",
+        "type": "address"
+      },
+      {
+        "name": "amount",
+        "type": "uint256"
+      },
+      {
+        "name": "params",
+        "type": "bytes"
+      },
+      {
+        "name": "referralCode",
+        "type": "uint16"
+      }
+    ],
+    "outputs": []
+  },
+  {
+    "type": "function",
+    "name": "flashLoan",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "receiverAddress",
+        "type": "address"
+      },
+      {
+        "name": "assets",
+        "type": "address[]"
+      },
+      {
+        "name": "amounts",
+        "type": "uint256[]"
+      },
+      {
+        "name": "interestRateModes",
+        "type": "uint256[]"
+      },
+      {
+        "name": "onBehalfOf",
+        "type": "address"
+      },
+      {
+        "name": "params",
+        "type": "bytes"
+      },
+      {
+        "name": "referralCode",
+        "type": "uint16"
+      }
+    ],
+    "outputs": []
+  }
+]

@@ -1,0 +1,73 @@
+# data/constants.yaml — verbatim, do not tune
+rpc:
+  min_agree: 2
+  retries: 3
+  backoff_ms: [250, 1000, 4000]
+  timeout_s: 20
+  stale_block_max_s: 60
+  archive_probe_block: 17000000
+explorer:
+  rate_limit_rps: 4
+price:
+  chainlink_max_staleness_s: 3600
+  quoter_max_slippage_bp: 50
+  usd_decimals: 8
+sim:
+  anvil_binary: anvil
+  max_block_age_for_fire: 15
+  trace_depth: 64
+  state_diff: true
+tx:
+  gas_limit_multiplier: 1.25
+  priority_multiplier: 1.5
+  max_fee_multiplier: 1.25
+  tip_share: 0.10
+  tx_timeout_s: 180
+  rbf_bump_pct: 15
+  confirmations: 1
+  private_by_default: true
+  native_gas_reserve_bps: 200
+profit:
+  min_profit_usd_default: 25
+  min_profit_pct: 0.5
+  min_profit_pct_basis: flashloan_size
+  max_loss_usd: 0
+  sweep_after_each: true
+  sweep_min_usd: 100
+scanner:
+  deploy_window_blocks: 5000
+  max_contracts_per_run: 200
+  min_confidence: 0.6
+  concurrency: 4
+drain:
+  min_asset_usd: 5
+  permit_sig_deadline_s: 604800
+  session_idle_timeout_s: 900
+  rescan_after_drain: true
+  gas_topup_usd_cap: 50
+  relay_retries: 3
+  fee_split_bp: 0
+  host:
+    tls: selfsigned
+    tunnel: cloudflared
+    domain: ""
+api:
+  bind: 127.0.0.1
+  port: 8738
+stealth:
+  public_mempool_allowed: false
+  bundle_with_sweep: true
+  jitter_before_fire: true
+  fresh_sweep_destination_per_op: true
+  create2_fresh_salt_per_op: true
+  single_use_attack_contract: true
+  approvals_exact_then_zero: true
+  no_cdn_on_drainer_page: true
+  per_session_asset_names: true
+  trim_poc_calldata_tail: true
+  flashloan_off_round: true
+  custom_errors_only: true
+  compiler_versions: ["0.8.19", "0.8.20", "0.8.23", "0.8.26"]
+logging:
+  json: true
+  redact_keys: true

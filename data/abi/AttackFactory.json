@@ -1,0 +1,61 @@
+[
+  {
+    "type": "function",
+    "name": "deploy",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "name": "salt",
+        "type": "bytes32"
+      },
+      {
+        "name": "creationCode",
+        "type": "bytes"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "instance",
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "computeAddress",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "name": "salt",
+        "type": "bytes32"
+      },
+      {
+        "name": "initCodeHash",
+        "type": "bytes32"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "Deployed",
+    "anonymous": false,
+    "inputs": [
+      {
+        "name": "instance",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "salt",
+        "type": "bytes32",
+        "indexed": false
+      }
+    ]
+  }
+]
